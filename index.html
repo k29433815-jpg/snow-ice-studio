@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8f3">
+  <title>雪花冰果室｜雪花冰線上訂餐</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./data.js" defer></script>
+  <script src="./art.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#shop" class="brand" aria-label="雪花冰果室首頁"><span id="logo"></span><span>雪花冰果室<small>SNOW ICE STUDIO</small></span></a>
+      <nav class="header-actions" aria-label="主導覽">
+        <a href="#shop" id="shopLink" class="nav-link">線上菜單</a>
+        <a href="#admin" id="adminLink" class="nav-link">店家後台</a>
+        <button id="cartButton" class="cart-button"><span class="cart-icon" aria-hidden="true"></span><span class="cart-label">購物車</span><b id="cartCount">0</b></button>
+      </nav>
+    </div>
+  </header>
+  <main id="shopView" class="page">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="line"></span> 雪花冰 · 線上點餐</div>
+        <h1>一碗雪花，<br>清涼盛夏<span>。</span></h1>
+        <p>細緻雪花冰，搭配鮮果與手作配料。<br class="desktop-break">線上預訂，到店享用。</p>
+        <a class="hero-cta" href="#menu">開始點餐 <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hero-visual" id="heroArt"></div>
+      <span class="hero-index" aria-hidden="true">01 / SNOW ICE</span>
+    </section>
+    <section id="menu" class="menu-section">
+      <div class="section-heading"><div><div class="eyebrow"><span class="line"></span> MENU</div><h2>雪花冰菜單</h2></div><p>選擇餐點，搭配喜歡的配料</p></div>
+      <div class="tabs" id="tabs" role="group" aria-label="菜單分類"></div>
+      <div id="menuGrid" class="menu-grid" aria-live="polite"></div>
+    </section>
+  </main>
+  <main id="adminView" class="page admin-page" hidden>
+    <div class="eyebrow"><span class="line"></span> SHOP ADMIN</div>
+    <h1>店家後台</h1>
+    <section id="loginPanel" class="panel login-panel">
+      <h2>店家登入</h2><p class="muted">登入後查看訂單並更新製作狀態。</p>
+      <form id="loginForm">
+        <label>帳號<input name="username" autocomplete="username" required></label>
+        <label>密碼<input name="password" type="password" autocomplete="current-password" required></label>
+        <p id="loginError" class="error" role="alert"></p>
+        <button class="primary" type="submit">登入後台</button>
+      </form>
+    </section>
+    <section id="ordersPanel" hidden>
+      <div class="admin-toolbar"><div><h2>訂單管理</h2><p class="muted" id="orderSummary"></p></div><div class="toolbar-actions"><button class="secondary" id="refreshOrders">重新整理</button><button class="secondary" id="logout">登出</button></div></div>
+      <div id="orderList"></div>
+    </section>
+  </main>
+  <footer class="footer"><span>雪花冰果室</span><span>資通四勤 121271033 王元辰</span></footer>
+  <dialog id="productDialog" class="modal"><div id="productContent"></div></dialog>
+  <dialog id="cartDialog" class="drawer"><div class="drawer-inner">
+    <div class="dialog-head"><div><div class="eyebrow">YOUR ORDER</div><h2>購物車</h2></div><button class="close" data-close="cartDialog" aria-label="關閉購物車">×</button></div>
+    <div id="cartItems"></div>
+    <form id="checkoutForm">
+      <h3>取餐資料</h3>
+      <label>姓名<input name="name" maxlength="40" autocomplete="name" required placeholder="請輸入取餐姓名"></label>
+      <label>手機<input name="phone" type="tel" inputmode="numeric" pattern="09[0-9]{8}" autocomplete="tel" required placeholder="09 開頭，共 10 碼"></label>
+      <label>取餐時間<input name="pickup" type="datetime-local" required></label>
+      <div class="total-row"><span>訂單合計</span><strong id="cartTotal">NT$ 0</strong></div>
+      <p class="payment-note">到店付款 · 無需線上支付</p>
+      <p id="checkoutError" class="error" role="alert"></p>
+      <button class="primary" id="submitOrder" type="submit">送出訂單</button>
+    </form>
+    <div id="orderSuccess" hidden></div>
+  </div></dialog>
+  <div id="toast" class="toast" role="status"></div>
+</body>
+</html>
